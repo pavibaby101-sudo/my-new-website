@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import type { ChatMessage } from '@/lib/types';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { ChatBubble } from './ChatBubble';
@@ -10,22 +10,45 @@ interface Props {
   messages: ChatMessage[];
   loading: boolean;
   greeting: string;
+  isTyped: (id: string) => boolean;
+  onTyped: (id: string) => void;
 }
 
-export function ChatMessageList({ messages, loading, greeting }: Props) {
-  const endRef = useRef<HTMLDivElement>(null);
+export function ChatMessageList({ messages, loading, greeting, isTyped, onTyped }: Props) {
+  const listRef = useRef<HTMLDivElement>(null);
+  const frameRef = useRef<number | null>(null);
   const reduced = useReducedMotion();
 
-  useEffect(() => {
-    const el = endRef.current;
+  const scrollToBottom = useCallback((behavior: ScrollBehavior) => {
+    const el = listRef.current;
     if (!el) return;
-    if (typeof el.scrollIntoView === 'function') {
-      el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'end' });
-    }
-  }, [messages.length, loading, reduced]);
+    el.scrollTo({ top: el.scrollHeight, behavior });
+  }, []);
+
+  useEffect(() => {
+    scrollToBottom(reduced ? 'auto' : 'smooth');
+  }, [messages.length, loading, reduced, scrollToBottom]);
+
+  // Throttled follow-along while a reply types out: at most one scroll per frame.
+  const handleProgress = useCallback(() => {
+    if (frameRef.current !== null) return;
+    frameRef.current = requestAnimationFrame(() => {
+      frameRef.current = null;
+      const el = listRef.current;
+      if (el) el.scrollTop = el.scrollHeight;
+    });
+  }, []);
+
+  useEffect(
+    () => () => {
+      if (frameRef.current !== null) cancelAnimationFrame(frameRef.current);
+    },
+    [],
+  );
 
   return (
     <div
+      ref={listRef}
       role="log"
       aria-live="polite"
       aria-atomic="false"
@@ -37,12 +60,18 @@ export function ChatMessageList({ messages, loading, greeting }: Props) {
           <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--text-muted)]">
             Cinder
           </p>
-          <p className="mt-1 text-[13px] leading-relaxed text-[var(--text)]">{greeting}</p>
+          <p className="mt-1 text-[13px] leading-[1.5] text-[var(--text)]">{greeting}</p>
         </div>
       )}
 
       {messages.map((m) => (
-        <ChatBubble key={m.id} message={m} />
+        <ChatBubble
+          key={m.id}
+          message={m}
+          animate={m.role === 'assistant' && !isTyped(m.id)}
+          onProgress={handleProgress}
+          onComplete={onTyped}
+        />
       ))}
 
       {loading && (
@@ -50,8 +79,6 @@ export function ChatMessageList({ messages, loading, greeting }: Props) {
           <TypingDots />
         </div>
       )}
-
-      <div ref={endRef} />
     </div>
   );
 }

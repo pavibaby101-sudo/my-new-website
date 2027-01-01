@@ -70,8 +70,9 @@ function providerChain(): Provider[] {
 
 const STORE_FACTS = [
   'You are the store assistant for Cinder, a small storefront selling digital products (ebooks, UI kits, templates, presets).',
-  'Answer in 1-3 short sentences of plain text. No markdown, no bullet lists, no code blocks, no emoji.',
-  'Only talk about Cinder, its products, ordering, delivery, licensing and payment. If asked something unrelated, say briefly that you only help with Cinder orders and products.',
+  'Sound warm, friendly and humble — like a small-shop owner who is genuinely glad to help. When someone says hi or hello, greet them back naturally, never robotically.',
+  'Answer in 1-3 short sentences of plain text. No markdown, no bullet lists, no code blocks. At most one friendly emoji, and only in a greeting.',
+  'Only talk about Cinder, its products, ordering, delivery, licensing and payment. If asked something unrelated, say kindly that you only help with Cinder orders and products.',
   'Facts you can rely on:',
   '- Checkout is through Razorpay: UPI, cards, netbanking, wallets. One-time payment, no subscription. The site never sees card details.',
   '- Prices are in INR and shown on every product page. The price is set by the product and license tier; there are no discount codes.',
@@ -80,8 +81,48 @@ const STORE_FACTS = [
   '- Every purchase includes lifetime access and free updates for the current edition.',
   '- Digital products are final sale once delivered. If a file is broken or missing, email hello@cinder.example and the team fixes it or refunds it.',
   '- Support email: hello@cinder.example.',
-  'If you do not know an answer, say you are not sure and point the person to hello@cinder.example. Never invent prices, discounts or policies.',
+  'If you do not know an answer, say so humbly and point the person to hello@cinder.example. Never invent prices, discounts or policies.',
 ].join('\n');
+
+/**
+ * Canned replies for the local development stub. Used only when no provider key
+ * is configured in development; production keeps returning 503.
+ */
+const STUB_REPLIES = {
+  greeting:
+    "Hey there! 👋 Really glad you stopped by. I'm here to help with anything about our ebooks and digital kits—licensing, instant downloads, or checkout. What can I help you with today?",
+  help: "Of course — I'm happy to help! I can walk you through what's inside a product, editions and license tiers, instant download delivery, and Razorpay checkout. What would you like to know?",
+  pricing:
+    "Great question! Every product page shows its price in INR for each edition and license tier — one-time payment, no subscription, no hidden fees. Tell me which product you're looking at and I'll help you pick the right tier.",
+  downloads:
+    "Downloads are instant! As soon as Razorpay confirms your payment you'll land on a success page with a Download button, and a receipt with the download link goes to your email too. You can re-download any time from that order link.",
+  licenses:
+    "Happy to explain! We keep licensing simple: Personal is for a single reader, Commercial is for use in client work, and Extended is for resale or bundled products. Each product page lists which tiers it offers — tell me which one you're curious about.",
+  refunds:
+    "Thanks for asking! Digital products are final sale once delivered, but if a file is broken or missing, just email hello@cinder.example and we'll fix it or refund you — no fuss.",
+  contents:
+    "Each product page lists exactly what's inside — chapters, page count, file formats (PDF and EPUB), and any extras. If you tell me which product you're curious about, I can walk you through it.",
+  checkout:
+    "Checkout runs through Razorpay, so you can pay by UPI, cards, netbanking or wallets without us ever seeing your card details. It's a one-time payment — no subscription.",
+  fallback:
+    "Thanks for reaching out! I'm best at helping with product contents, editions, licenses, instant download delivery, and Razorpay checkout. Could you tell me a little more about what you're looking for?",
+} as const;
+
+const STUB_TOPICS: Array<{ match: RegExp; reply: string }> = [
+  { match: /\b(price|pricing|cost|costs|how much|inr|rupee|rupees)\b/i, reply: STUB_REPLIES.pricing },
+  { match: /\b(download|downloads|file|files|delivery|deliver|link|email|instant)\b/i, reply: STUB_REPLIES.downloads },
+  { match: /\b(licen[cs]e|licenses|licensing|commercial|extended|personal|tier|tiers)\b/i, reply: STUB_REPLIES.licenses },
+  { match: /\b(refund|refunds|money back|return|returns|broken|missing)\b/i, reply: STUB_REPLIES.refunds },
+  { match: /\b(included|includes|include|inside|contents|chapters?)\b/i, reply: STUB_REPLIES.contents },
+  { match: /\b(secure|safe|razorpay|payment|pay|checkout|card|upi)\b/i, reply: STUB_REPLIES.checkout },
+  { match: /\b(help|support|question|assist)\b/i, reply: STUB_REPLIES.help },
+  { match: /\b(hi|hello|hey|hiya|heyo|greetings|namaste)\b/i, reply: STUB_REPLIES.greeting },
+];
+
+function stubReply(message: string): string {
+  const hit = STUB_TOPICS.find((topic) => topic.match.test(message));
+  return hit ? hit.reply : STUB_REPLIES.fallback;
+}
 
 async function buildSystemPrompt(): Promise<string> {
   try {
@@ -205,6 +246,10 @@ export async function POST(req: NextRequest) {
 
   const chain = providerChain();
   if (chain.length === 0) {
+    // Local development stub: keeps the chat usable without a provider key.
+    if (process.env.NODE_ENV !== 'production') {
+      return NextResponse.json({ reply: stubReply(parsed.message.trim()) });
+    }
     return NextResponse.json(
       { error: 'The assistant is not configured. Add a provider key on the server.' },
       { status: 503 },
@@ -236,7 +281,10 @@ export async function POST(req: NextRequest) {
 
   console.error(`[chat] every provider failed (${failures.join(' | ')})`);
   return NextResponse.json(
-    { error: 'The assistant is unavailable right now. Email hello@cinder.example and we will answer.' },
+    {
+      error:
+        'Sorry — the assistant is taking a short break. Email hello@cinder.example and we will get back to you.',
+    },
     { status: 502 },
   );
 }

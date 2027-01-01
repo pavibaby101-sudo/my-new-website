@@ -21,10 +21,12 @@ interface Props {
   messages: ChatMessage[];
   loading: boolean;
   error: string | null;
+  isTyped: (id: string) => boolean;
+  onTyped: (id: string) => void;
 }
 
 const GREETING =
-  'Hi — ask me anything about a product: what is inside, how delivery works, or how checkout stays secure.';
+  "Hey there! 👋 Really glad you stopped by. I'm here to help with anything about our ebooks and digital kits—licensing, instant downloads, or checkout. What can I help you with today?";
 
 export function ChatPanel({
   open,
@@ -34,6 +36,8 @@ export function ChatPanel({
   messages,
   loading,
   error,
+  isTyped,
+  onTyped,
 }: Props) {
   const panelRef = useRef<HTMLDivElement>(null);
   const isMobile = useMediaQuery('(max-width: 639px)');
@@ -64,7 +68,13 @@ export function ChatPanel({
     >
       <ChatHeader onClose={onClose} onClear={onClear} hasMessages={messages.length > 0} />
 
-      <ChatMessageList messages={messages} loading={loading} greeting={GREETING} />
+      <ChatMessageList
+        messages={messages}
+        loading={loading}
+        greeting={GREETING}
+        isTyped={isTyped}
+        onTyped={onTyped}
+      />
 
       {showQuickReplies && <QuickReplies onPick={onSend} />}
 

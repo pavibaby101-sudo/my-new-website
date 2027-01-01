@@ -32,5 +32,7 @@ export async function sendChatMessage(input: {
       ? (data as { reply: unknown }).reply
       : null;
 
-  return typeof reply === 'string' ? reply : 'Sorry, I could not understand that.';
+  return typeof reply === 'string'
+    ? reply
+    : "Thanks for reaching out! I'm best at helping with product contents, editions, licenses, instant download delivery, and Razorpay checkout. Could you tell me a little more about what you're looking for?";
 }
