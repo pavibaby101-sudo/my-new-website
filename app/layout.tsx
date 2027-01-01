@@ -8,6 +8,7 @@ import { Footer } from '@/components/layout/Footer';
 import { GrainOverlay } from '@/components/layout/GrainOverlay';
 import { PageTransition } from '@/components/motion/PageTransition';
 import { InkTransitionProvider } from '@/components/motion/InkTransitionProvider';
+import { BurnAwayTransitionProvider } from '@/components/motion/BurnAwayTransitionProvider';
 import { MotionProvider } from '@/components/motion/MotionProvider';
 import { ChatWidgetLoader } from '@/components/chat/ChatWidgetLoader';
 
@@ -64,9 +65,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <SkipLink />
 
           <InkTransitionProvider>
-            <main id="main" className="relative">
-              <PageTransition>{children}</PageTransition>
-            </main>
+            <BurnAwayTransitionProvider>
+              <main id="main" className="relative">
+                <PageTransition>{children}</PageTransition>
+              </main>
+            </BurnAwayTransitionProvider>
           </InkTransitionProvider>
 
           <Footer />

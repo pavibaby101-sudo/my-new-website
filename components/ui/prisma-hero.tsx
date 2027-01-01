@@ -2,7 +2,8 @@
 
 import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
-import { useRef } from 'react';
+import { useRef, type MouseEvent } from 'react';
+import { useBurnAwayTransition } from '@/components/motion/BurnAwayTransitionProvider';
 
 /* ---------------- WordsPullUp ---------------- */
 interface WordsPullUpProps {
@@ -107,6 +108,16 @@ const HERO_VIDEO =
 
 const PrismaHero = () => {
   const reduce = useReducedMotion();
+  const { runBurnToProducts } = useBurnAwayTransition();
+
+  const burnToProducts = (e: MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX || rect.left + rect.width / 2;
+    const y = e.clientY || rect.top + rect.height / 2;
+    runBurnToProducts({ x, y });
+  };
 
   return (
     <section id="top" className="h-[100svh] min-h-[620px] w-full p-2 md:p-4">
@@ -158,6 +169,7 @@ const PrismaHero = () => {
                 style={{ color: 'rgba(225, 224, 204, 0.78)' }}
                 onMouseEnter={(e) => (e.currentTarget.style.color = '#E1E0CC')}
                 onMouseLeave={(e) => (e.currentTarget.style.color = 'rgba(225, 224, 204, 0.78)')}
+                onClick={item.href === '#products' ? burnToProducts : undefined}
               >
                 {item.label}
               </a>
@@ -193,6 +205,7 @@ const PrismaHero = () => {
 
               <motion.a
                 href="#products"
+                onClick={burnToProducts}
                 initial={reduce ? { opacity: 0 } : { y: 20, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.8, delay: 0.7, ease: [0.16, 1, 0.3, 1] }}
