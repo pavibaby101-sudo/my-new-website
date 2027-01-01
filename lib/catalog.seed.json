@@ -1,0 +1,890 @@
+{
+  "products": [
+    {
+      "id": "10000000-0000-4000-8000-000000000001",
+      "slug": "ship-faster-ebook",
+      "name": "Ship Faster",
+      "subtitle": "The field guide to finishing what you start",
+      "description": "A 180-page playbook for designers and developers who start more than they finish. Short chapters, hard rules, and a weekly shipping loop you can run forever.",
+      "format": "Ebook · PDF + EPUB · 180 pages",
+      "coverImage": "",
+      "coverBg": "#0D0E12",
+      "coverInk": "#E1E0CC",
+      "pagesCount": 180,
+      "priceInr": 499,
+      "isActive": true,
+      "sortOrder": 1,
+      "badge": "Bestseller",
+      "features": [
+        "180 pages, PDF + EPUB, DRM-free",
+        "8 chapters with end-of-chapter checks",
+        "The weekly shipping loop worksheet",
+        "Lifetime updates for the current edition"
+      ],
+      "filePath": "products/ship-faster-ebook.pdf",
+      "editions": [
+        {
+          "id": "20000000-0000-4000-8000-000000000001",
+          "name": "Cobalt",
+          "swatch": "#3B6FD4",
+          "tint": "#2B57B8",
+          "glow": "#4F8BFF",
+          "coverBg": "#10254F",
+          "coverInk": "#EAF1FF",
+          "coverTagline": "Cobalt foil edition",
+          "coverSrc": "",
+          "sortOrder": 1,
+          "unavailableTiers": []
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000002",
+          "name": "Cloud",
+          "swatch": "#E8E4DC",
+          "tint": "#9A623E",
+          "glow": "#D98A54",
+          "coverBg": "#3A2418",
+          "coverInk": "#F7EFE6",
+          "coverTagline": "Cloud paper, warm ink",
+          "coverSrc": "",
+          "sortOrder": 2,
+          "unavailableTiers": []
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000003",
+          "name": "Onyx",
+          "swatch": "#1F2A28",
+          "tint": "#286855",
+          "glow": "#3FA483",
+          "coverBg": "#0E241D",
+          "coverInk": "#E6F5EF",
+          "coverTagline": "Onyx boards, emerald foil",
+          "coverSrc": "",
+          "sortOrder": 3,
+          "unavailableTiers": []
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000004",
+          "name": "Obsidian",
+          "swatch": "#3F3E3A",
+          "tint": "#6E5A3B",
+          "glow": "#C9A46B",
+          "coverBg": "#141311",
+          "coverInk": "#E1E0CC",
+          "coverTagline": "The original black cover",
+          "coverSrc": "",
+          "sortOrder": 4,
+          "unavailableTiers": []
+        }
+      ],
+      "licenses": [
+        {
+          "id": "30000000-0000-4000-8000-000000000001",
+          "label": "Personal",
+          "subtitle": "Single reader",
+          "priceInr": 499,
+          "rating": 4.9,
+          "reviews": 412,
+          "sortOrder": 1
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000002",
+          "label": "Commercial",
+          "subtitle": "Use in client work",
+          "priceInr": 999,
+          "rating": 4.9,
+          "reviews": 186,
+          "sortOrder": 2
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000003",
+          "label": "Extended",
+          "subtitle": "Team of up to 10",
+          "priceInr": 1999,
+          "rating": 4.8,
+          "reviews": 57,
+          "sortOrder": 3
+        }
+      ],
+      "chapters": [
+        {
+          "id": "40000000-0000-4000-8000-000000000001",
+          "number": "01",
+          "title": "Scope Small",
+          "excerpt": "The smaller the promise, the sooner it ships. How to cut a project to the one thing worth finishing.",
+          "sortOrder": 1
+        },
+        {
+          "id": "40000000-0000-4000-8000-000000000002",
+          "number": "02",
+          "title": "Ship Daily",
+          "excerpt": "A daily shipping habit beats a launch week. The two-hour rule and why it works.",
+          "sortOrder": 2
+        },
+        {
+          "id": "40000000-0000-4000-8000-000000000003",
+          "number": "03",
+          "title": "The One-Page Brief",
+          "excerpt": "Write the brief on one page or do not start. The five lines every project needs.",
+          "sortOrder": 3
+        },
+        {
+          "id": "40000000-0000-4000-8000-000000000004",
+          "number": "04",
+          "title": "Cut the Ceremony",
+          "excerpt": "Stand-ups, status docs and approval chains that keep work from moving — and what to use instead.",
+          "sortOrder": 4
+        },
+        {
+          "id": "40000000-0000-4000-8000-000000000005",
+          "number": "05",
+          "title": "Feedback Loops",
+          "excerpt": "Ask for the right feedback in the right order, from the right one person.",
+          "sortOrder": 5
+        },
+        {
+          "id": "40000000-0000-4000-8000-000000000006",
+          "number": "06",
+          "title": "Pricing Your Work",
+          "excerpt": "Charge for the outcome, not the hours. Three pricing shapes and when each fits.",
+          "sortOrder": 6
+        },
+        {
+          "id": "40000000-0000-4000-8000-000000000007",
+          "number": "07",
+          "title": "Launch Day",
+          "excerpt": "A launch is a rehearsal, not a verdict. The checklist that keeps it calm.",
+          "sortOrder": 7
+        },
+        {
+          "id": "40000000-0000-4000-8000-000000000008",
+          "number": "08",
+          "title": "Keep Shipping",
+          "excerpt": "The weekly loop, the review, and how to start the next one before the dust settles.",
+          "sortOrder": 8
+        }
+      ]
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000002",
+      "slug": "ui-kit-pro",
+      "name": "UI Kit Pro",
+      "subtitle": "122 components, one token set",
+      "description": "The complete design-and-code kit: 122 components for React and Figma, dark and light from one token set, every state drawn, focus rings included.",
+      "format": "UI kit · Figma + React",
+      "coverImage": "",
+      "coverBg": "#0C0D10",
+      "coverInk": "#E1E0CC",
+      "pagesCount": 122,
+      "priceInr": 999,
+      "isActive": true,
+      "sortOrder": 2,
+      "badge": "",
+      "features": [
+        "122 components, 14 patterns",
+        "Figma library and React source",
+        "Dark and light from one token set",
+        "Keyboard and focus states on every control"
+      ],
+      "filePath": "products/ui-kit-pro.zip",
+      "editions": [
+        {
+          "id": "20000000-0000-4000-8000-000000000005",
+          "name": "Cobalt",
+          "swatch": "#3B6FD4",
+          "tint": "#2B57B8",
+          "glow": "#4F8BFF",
+          "coverBg": "#10254F",
+          "coverInk": "#EAF1FF",
+          "coverTagline": "Cobalt foil edition",
+          "coverSrc": "",
+          "sortOrder": 1,
+          "unavailableTiers": []
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000006",
+          "name": "Cloud",
+          "swatch": "#E8E4DC",
+          "tint": "#9A623E",
+          "glow": "#D98A54",
+          "coverBg": "#3A2418",
+          "coverInk": "#F7EFE6",
+          "coverTagline": "Cloud paper, warm ink",
+          "coverSrc": "",
+          "sortOrder": 2,
+          "unavailableTiers": []
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000007",
+          "name": "Onyx",
+          "swatch": "#1F2A28",
+          "tint": "#286855",
+          "glow": "#3FA483",
+          "coverBg": "#0E241D",
+          "coverInk": "#E6F5EF",
+          "coverTagline": "Onyx boards, emerald foil",
+          "coverSrc": "",
+          "sortOrder": 3,
+          "unavailableTiers": []
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000008",
+          "name": "Obsidian",
+          "swatch": "#3F3E3A",
+          "tint": "#6E5A3B",
+          "glow": "#C9A46B",
+          "coverBg": "#141311",
+          "coverInk": "#E1E0CC",
+          "coverTagline": "The original black cover",
+          "coverSrc": "",
+          "sortOrder": 4,
+          "unavailableTiers": []
+        }
+      ],
+      "licenses": [
+        {
+          "id": "30000000-0000-4000-8000-000000000004",
+          "label": "Personal",
+          "subtitle": "Solo projects",
+          "priceInr": 999,
+          "rating": 4.9,
+          "reviews": 208,
+          "sortOrder": 1
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000005",
+          "label": "Commercial",
+          "subtitle": "Client projects",
+          "priceInr": 1999,
+          "rating": 4.8,
+          "reviews": 94,
+          "sortOrder": 2
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000006",
+          "label": "Extended",
+          "subtitle": "Team of up to 10",
+          "priceInr": 3499,
+          "rating": 4.9,
+          "reviews": 31,
+          "sortOrder": 3
+        }
+      ],
+      "chapters": [
+        {
+          "id": "40000000-0000-4000-8000-000000000009",
+          "number": "01",
+          "title": "Foundations",
+          "excerpt": "Spacing, radii, type and the four-token scale everything else is built from.",
+          "sortOrder": 1
+        },
+        {
+          "id": "40000000-0000-4000-8000-000000000010",
+          "number": "02",
+          "title": "Buttons & Inputs",
+          "excerpt": "Every state drawn — rest, hover, active, focus, disabled, loading.",
+          "sortOrder": 2
+        },
+        {
+          "id": "40000000-0000-4000-8000-000000000011",
+          "number": "03",
+          "title": "Navigation",
+          "excerpt": "Top bars, side rails, tabs and breadcrumbs that share one rhythm.",
+          "sortOrder": 3
+        },
+        {
+          "id": "40000000-0000-4000-8000-000000000012",
+          "number": "04",
+          "title": "Overlays",
+          "excerpt": "Dialogs, sheets, popovers, tooltips — focus-trapped and scroll-locked.",
+          "sortOrder": 4
+        },
+        {
+          "id": "40000000-0000-4000-8000-000000000013",
+          "number": "05",
+          "title": "Data Display",
+          "excerpt": "Tables, stat cards, charts and empty states that never shift layout.",
+          "sortOrder": 5
+        },
+        {
+          "id": "40000000-0000-4000-8000-000000000014",
+          "number": "06",
+          "title": "Tokens & Theming",
+          "excerpt": "One token file, two themes, zero overrides. How the preset stays honest.",
+          "sortOrder": 6
+        }
+      ]
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000003",
+      "slug": "notion-productivity-os",
+      "name": "Notion Productivity OS",
+      "subtitle": "One workspace for the week",
+      "description": "A Notion setup for planning, tasks, habits and a five-minute weekly review. Duplicate it once and run your week from a single page.",
+      "format": "Template · Notion workspace",
+      "coverImage": "",
+      "coverBg": "#0E0F0B",
+      "coverInk": "#E1E0CC",
+      "pagesCount": 24,
+      "priceInr": 299,
+      "isActive": true,
+      "sortOrder": 3,
+      "badge": "",
+      "features": [
+        "Weekly planner, task board and habit tracker",
+        "Five-minute weekly review template",
+        "Rollover dates that do not break when a week ends",
+        "Video walkthrough and duplicate link"
+      ],
+      "filePath": "products/notion-productivity-os.zip",
+      "editions": [
+        {
+          "id": "20000000-0000-4000-8000-000000000009",
+          "name": "Cobalt",
+          "swatch": "#3B6FD4",
+          "tint": "#2B57B8",
+          "glow": "#4F8BFF",
+          "coverBg": "#10254F",
+          "coverInk": "#EAF1FF",
+          "coverTagline": "Cobalt foil edition",
+          "coverSrc": "",
+          "sortOrder": 1,
+          "unavailableTiers": []
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000010",
+          "name": "Cloud",
+          "swatch": "#E8E4DC",
+          "tint": "#9A623E",
+          "glow": "#D98A54",
+          "coverBg": "#3A2418",
+          "coverInk": "#F7EFE6",
+          "coverTagline": "Cloud paper, warm ink",
+          "coverSrc": "",
+          "sortOrder": 2,
+          "unavailableTiers": []
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000011",
+          "name": "Onyx",
+          "swatch": "#1F2A28",
+          "tint": "#286855",
+          "glow": "#3FA483",
+          "coverBg": "#0E241D",
+          "coverInk": "#E6F5EF",
+          "coverTagline": "Onyx boards, emerald foil",
+          "coverSrc": "",
+          "sortOrder": 3,
+          "unavailableTiers": []
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000012",
+          "name": "Obsidian",
+          "swatch": "#3F3E3A",
+          "tint": "#6E5A3B",
+          "glow": "#C9A46B",
+          "coverBg": "#141311",
+          "coverInk": "#E1E0CC",
+          "coverTagline": "The original black cover",
+          "coverSrc": "",
+          "sortOrder": 4,
+          "unavailableTiers": []
+        }
+      ],
+      "licenses": [
+        {
+          "id": "30000000-0000-4000-8000-000000000007",
+          "label": "Personal",
+          "subtitle": "Your own workspace",
+          "priceInr": 299,
+          "rating": 4.8,
+          "reviews": 118,
+          "sortOrder": 1
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000008",
+          "label": "Commercial",
+          "subtitle": "Share with clients",
+          "priceInr": 599,
+          "rating": 4.7,
+          "reviews": 44,
+          "sortOrder": 2
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000009",
+          "label": "Extended",
+          "subtitle": "Team of up to 10",
+          "priceInr": 1299,
+          "rating": 4.9,
+          "reviews": 12,
+          "sortOrder": 3
+        }
+      ],
+      "chapters": [
+        {
+          "id": "40000000-0000-4000-8000-000000000015",
+          "number": "01",
+          "title": "Set Up In Ten Minutes",
+          "excerpt": "Duplicate the workspace, pin the home page, and archive the sample week.",
+          "sortOrder": 1
+        },
+        {
+          "id": "40000000-0000-4000-8000-000000000016",
+          "number": "02",
+          "title": "The Weekly Page",
+          "excerpt": "One page per week: outcomes, calendar, tasks and notes in one column.",
+          "sortOrder": 2
+        },
+        {
+          "id": "40000000-0000-4000-8000-000000000017",
+          "number": "03",
+          "title": "Tasks That Roll Over",
+          "excerpt": "Relation-based tasks that carry unfinished work forward without duplicating rows.",
+          "sortOrder": 3
+        },
+        {
+          "id": "40000000-0000-4000-8000-000000000018",
+          "number": "04",
+          "title": "The Five-Minute Review",
+          "excerpt": "The Friday ritual: clear, celebrate, choose next week's three outcomes.",
+          "sortOrder": 4
+        },
+        {
+          "id": "40000000-0000-4000-8000-000000000019",
+          "number": "05",
+          "title": "Habits & Streaks",
+          "excerpt": "A tiny tracker that hides itself when the week is already full.",
+          "sortOrder": 5
+        }
+      ]
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000004",
+      "slug": "lightroom-preset-pack",
+      "name": "Lightroom Preset Pack",
+      "subtitle": "24 film looks for dark frames",
+      "description": "Twenty-four Lightroom and ACR presets built for low light: tungsten streets, neon, and window-lit portraits — with a one-click install guide.",
+      "format": "Presets · XMP + DNG · 24 looks",
+      "coverImage": "",
+      "coverBg": "#12100D",
+      "coverInk": "#E1E0CC",
+      "pagesCount": 24,
+      "priceInr": 399,
+      "isActive": true,
+      "sortOrder": 4,
+      "badge": "",
+      "features": [
+        "24 presets for Lightroom Classic, CC and ACR",
+        "XMP and DNG formats included",
+        "Tuned for tungsten, neon and low-key portraits",
+        "One-click install guide"
+      ],
+      "filePath": "products/lightroom-preset-pack.zip",
+      "editions": [
+        {
+          "id": "20000000-0000-4000-8000-000000000013",
+          "name": "Cobalt",
+          "swatch": "#3B6FD4",
+          "tint": "#2B57B8",
+          "glow": "#4F8BFF",
+          "coverBg": "#10254F",
+          "coverInk": "#EAF1FF",
+          "coverTagline": "Cobalt foil edition",
+          "coverSrc": "",
+          "sortOrder": 1,
+          "unavailableTiers": []
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000014",
+          "name": "Cloud",
+          "swatch": "#E8E4DC",
+          "tint": "#9A623E",
+          "glow": "#D98A54",
+          "coverBg": "#3A2418",
+          "coverInk": "#F7EFE6",
+          "coverTagline": "Cloud paper, warm ink",
+          "coverSrc": "",
+          "sortOrder": 2,
+          "unavailableTiers": []
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000015",
+          "name": "Onyx",
+          "swatch": "#1F2A28",
+          "tint": "#286855",
+          "glow": "#3FA483",
+          "coverBg": "#0E241D",
+          "coverInk": "#E6F5EF",
+          "coverTagline": "Onyx boards, emerald foil",
+          "coverSrc": "",
+          "sortOrder": 3,
+          "unavailableTiers": []
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000016",
+          "name": "Obsidian",
+          "swatch": "#3F3E3A",
+          "tint": "#6E5A3B",
+          "glow": "#C9A46B",
+          "coverBg": "#141311",
+          "coverInk": "#E1E0CC",
+          "coverTagline": "The original black cover",
+          "coverSrc": "",
+          "sortOrder": 4,
+          "unavailableTiers": []
+        }
+      ],
+      "licenses": [
+        {
+          "id": "30000000-0000-4000-8000-000000000010",
+          "label": "Personal",
+          "subtitle": "Personal photos",
+          "priceInr": 399,
+          "rating": 4.8,
+          "reviews": 96,
+          "sortOrder": 1
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000011",
+          "label": "Commercial",
+          "subtitle": "Paid shoots",
+          "priceInr": 799,
+          "rating": 4.8,
+          "reviews": 41,
+          "sortOrder": 2
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000012",
+          "label": "Extended",
+          "subtitle": "Studio of up to 10",
+          "priceInr": 1499,
+          "rating": 4.9,
+          "reviews": 9,
+          "sortOrder": 3
+        }
+      ],
+      "chapters": [
+        {
+          "id": "40000000-0000-4000-8000-000000000020",
+          "number": "01",
+          "title": "Install In Lightroom",
+          "excerpt": "Import the XMP pack in three clicks, or the DNGs on mobile.",
+          "sortOrder": 1
+        },
+        {
+          "id": "40000000-0000-4000-8000-000000000021",
+          "number": "02",
+          "title": "Warm Tungsten",
+          "excerpt": "Six looks for streetlights and window glow at 2700K.",
+          "sortOrder": 2
+        },
+        {
+          "id": "40000000-0000-4000-8000-000000000022",
+          "number": "03",
+          "title": "Night Streets",
+          "excerpt": "Neon at high ISO without the colour noise.",
+          "sortOrder": 3
+        },
+        {
+          "id": "40000000-0000-4000-8000-000000000023",
+          "number": "04",
+          "title": "Skin At Dusk",
+          "excerpt": "Portrait looks that keep skin warm while the background cools.",
+          "sortOrder": 4
+        },
+        {
+          "id": "40000000-0000-4000-8000-000000000024",
+          "number": "05",
+          "title": "Export Recipe",
+          "excerpt": "Sharpening, grain and export settings that keep the look intact.",
+          "sortOrder": 5
+        }
+      ]
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000005",
+      "slug": "icon-library-2000",
+      "name": "Icon Library 2000",
+      "subtitle": "Two thousand icons on one grid",
+      "description": "2,000 icons on a 24px grid in three weights. SVG, React and Figma components, drawn to sit cleanly next to type.",
+      "format": "Icons · 2,000 SVGs · React + Figma",
+      "coverImage": "",
+      "coverBg": "#0C0D10",
+      "coverInk": "#E1E0CC",
+      "pagesCount": 2000,
+      "priceInr": 499,
+      "isActive": true,
+      "sortOrder": 5,
+      "badge": "",
+      "features": [
+        "2,000 icons in three weights",
+        "SVG, React components and Figma variants",
+        "24px grid, pixel-snapped strokes",
+        "Searchable index with copy-ready snippets"
+      ],
+      "filePath": "products/icon-library-2000.zip",
+      "editions": [
+        {
+          "id": "20000000-0000-4000-8000-000000000017",
+          "name": "Cobalt",
+          "swatch": "#3B6FD4",
+          "tint": "#2B57B8",
+          "glow": "#4F8BFF",
+          "coverBg": "#10254F",
+          "coverInk": "#EAF1FF",
+          "coverTagline": "Cobalt foil edition",
+          "coverSrc": "",
+          "sortOrder": 1,
+          "unavailableTiers": []
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000018",
+          "name": "Cloud",
+          "swatch": "#E8E4DC",
+          "tint": "#9A623E",
+          "glow": "#D98A54",
+          "coverBg": "#3A2418",
+          "coverInk": "#F7EFE6",
+          "coverTagline": "Cloud paper, warm ink",
+          "coverSrc": "",
+          "sortOrder": 2,
+          "unavailableTiers": []
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000019",
+          "name": "Onyx",
+          "swatch": "#1F2A28",
+          "tint": "#286855",
+          "glow": "#3FA483",
+          "coverBg": "#0E241D",
+          "coverInk": "#E6F5EF",
+          "coverTagline": "Onyx boards, emerald foil",
+          "coverSrc": "",
+          "sortOrder": 3,
+          "unavailableTiers": []
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000020",
+          "name": "Obsidian",
+          "swatch": "#3F3E3A",
+          "tint": "#6E5A3B",
+          "glow": "#C9A46B",
+          "coverBg": "#141311",
+          "coverInk": "#E1E0CC",
+          "coverTagline": "The original black cover",
+          "coverSrc": "",
+          "sortOrder": 4,
+          "unavailableTiers": []
+        }
+      ],
+      "licenses": [
+        {
+          "id": "30000000-0000-4000-8000-000000000013",
+          "label": "Personal",
+          "subtitle": "Solo projects",
+          "priceInr": 499,
+          "rating": 4.9,
+          "reviews": 152,
+          "sortOrder": 1
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000014",
+          "label": "Commercial",
+          "subtitle": "Client projects",
+          "priceInr": 999,
+          "rating": 4.8,
+          "reviews": 63,
+          "sortOrder": 2
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000015",
+          "label": "Extended",
+          "subtitle": "Team of up to 10",
+          "priceInr": 1999,
+          "rating": 4.9,
+          "reviews": 18,
+          "sortOrder": 3
+        }
+      ],
+      "chapters": [
+        {
+          "id": "40000000-0000-4000-8000-000000000025",
+          "number": "01",
+          "title": "The 24px Grid",
+          "excerpt": "Why every icon shares one optical frame, and how to draw inside it.",
+          "sortOrder": 1
+        },
+        {
+          "id": "40000000-0000-4000-8000-000000000026",
+          "number": "02",
+          "title": "Stroke Weights",
+          "excerpt": "1.5 and 2px strokes that stay legible at 16px.",
+          "sortOrder": 2
+        },
+        {
+          "id": "40000000-0000-4000-8000-000000000027",
+          "number": "03",
+          "title": "Search & Naming",
+          "excerpt": "The naming scheme that makes 2,000 icons findable.",
+          "sortOrder": 3
+        },
+        {
+          "id": "40000000-0000-4000-8000-000000000028",
+          "number": "04",
+          "title": "React Components",
+          "excerpt": "Tree-shakable imports and one Icon wrapper.",
+          "sortOrder": 4
+        },
+        {
+          "id": "40000000-0000-4000-8000-000000000029",
+          "number": "05",
+          "title": "License Terms",
+          "excerpt": "What Personal, Commercial and Extended each cover.",
+          "sortOrder": 5
+        }
+      ]
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000006",
+      "slug": "video-lut-pack",
+      "name": "Video LUT Pack",
+      "subtitle": "18 colour grades for dark footage",
+      "description": "Eighteen cinematic LUTs in .cube format for Resolve, Premiere and Final Cut — tested for low-key footage, warm skin and night exteriors.",
+      "format": "LUTs · .cube · 18 grades",
+      "coverImage": "",
+      "coverBg": "#0C0D10",
+      "coverInk": "#E1E0CC",
+      "pagesCount": 18,
+      "priceInr": 599,
+      "isActive": true,
+      "sortOrder": 6,
+      "badge": "",
+      "features": [
+        "18 LUTs in .cube format (33-grid)",
+        "Works in Resolve, Premiere and Final Cut",
+        "Tested on low-key, tungsten and night footage",
+        "Before/after reference frames included"
+      ],
+      "filePath": "products/video-lut-pack.zip",
+      "editions": [
+        {
+          "id": "20000000-0000-4000-8000-000000000021",
+          "name": "Cobalt",
+          "swatch": "#3B6FD4",
+          "tint": "#2B57B8",
+          "glow": "#4F8BFF",
+          "coverBg": "#10254F",
+          "coverInk": "#EAF1FF",
+          "coverTagline": "Cobalt foil edition",
+          "coverSrc": "",
+          "sortOrder": 1,
+          "unavailableTiers": []
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000022",
+          "name": "Cloud",
+          "swatch": "#E8E4DC",
+          "tint": "#9A623E",
+          "glow": "#D98A54",
+          "coverBg": "#3A2418",
+          "coverInk": "#F7EFE6",
+          "coverTagline": "Cloud paper, warm ink",
+          "coverSrc": "",
+          "sortOrder": 2,
+          "unavailableTiers": []
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000023",
+          "name": "Onyx",
+          "swatch": "#1F2A28",
+          "tint": "#286855",
+          "glow": "#3FA483",
+          "coverBg": "#0E241D",
+          "coverInk": "#E6F5EF",
+          "coverTagline": "Onyx boards, emerald foil",
+          "coverSrc": "",
+          "sortOrder": 3,
+          "unavailableTiers": []
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000024",
+          "name": "Obsidian",
+          "swatch": "#3F3E3A",
+          "tint": "#6E5A3B",
+          "glow": "#C9A46B",
+          "coverBg": "#141311",
+          "coverInk": "#E1E0CC",
+          "coverTagline": "The original black cover",
+          "coverSrc": "",
+          "sortOrder": 4,
+          "unavailableTiers": []
+        }
+      ],
+      "licenses": [
+        {
+          "id": "30000000-0000-4000-8000-000000000016",
+          "label": "Personal",
+          "subtitle": "Personal edits",
+          "priceInr": 599,
+          "rating": 4.8,
+          "reviews": 74,
+          "sortOrder": 1
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000017",
+          "label": "Commercial",
+          "subtitle": "Client films",
+          "priceInr": 1199,
+          "rating": 4.8,
+          "reviews": 33,
+          "sortOrder": 2
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000018",
+          "label": "Extended",
+          "subtitle": "Studio of up to 10",
+          "priceInr": 2499,
+          "rating": 4.9,
+          "reviews": 7,
+          "sortOrder": 3
+        }
+      ],
+      "chapters": [
+        {
+          "id": "40000000-0000-4000-8000-000000000030",
+          "number": "01",
+          "title": "Importing LUTs",
+          "excerpt": "Where the .cube files go in Resolve, Premiere and Final Cut.",
+          "sortOrder": 1
+        },
+        {
+          "id": "40000000-0000-4000-8000-000000000031",
+          "number": "02",
+          "title": "Night Exteriors",
+          "excerpt": "Six grades that keep the blacks deep without crushing them.",
+          "sortOrder": 2
+        },
+        {
+          "id": "40000000-0000-4000-8000-000000000032",
+          "number": "03",
+          "title": "Tungsten Interiors",
+          "excerpt": "Warm rooms lit by one practical, graded calmly.",
+          "sortOrder": 3
+        },
+        {
+          "id": "40000000-0000-4000-8000-000000000033",
+          "number": "04",
+          "title": "Skin Tones",
+          "excerpt": "How to pull the grade back to protect faces in mixed light.",
+          "sortOrder": 4
+        },
+        {
+          "id": "40000000-0000-4000-8000-000000000034",
+          "number": "05",
+          "title": "Finishing Pass",
+          "excerpt": "Grain, halation and the final contrast trim.",
+          "sortOrder": 5
+        }
+      ]
+    }
+  ]
+}

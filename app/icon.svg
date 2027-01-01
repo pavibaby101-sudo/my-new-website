@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="ember" x1="18" y1="10" x2="46" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFB03A" />
+      <stop offset="1" stop-color="#FF5A1F" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="#08090C" />
+  <path
+    d="M32 11c1.6 9.4 13.5 13.6 13.5 26.2A13.5 13.5 0 0 1 32 51a13.5 13.5 0 0 1-13.5-13.8C18.5 29 27 24 32 11Z"
+    fill="url(#ember)"
+  />
+  <path
+    d="M32 30c.8 4.2 5.4 6.2 5.4 11.2A5.4 5.4 0 0 1 32 46.6a5.4 5.4 0 0 1-5.4-5.4c0-5 4.6-7 5.4-11.2Z"
+    fill="#08090C"
+    fill-opacity="0.55"
+  />
+</svg>

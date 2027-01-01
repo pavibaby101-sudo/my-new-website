@@ -1,0 +1,1472 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Obsidian & Bone (#E1E0CC) ────────────────────────────────────────────
+   One token block. Nothing below this comment writes a literal colour except
+   the art palette, which product illustrations read by var(). */
+:root {
+  /* Surfaces */
+  --bg: #050505;
+  --bg-elevated: #0a0a09;
+  --bg-card: #0e0e0c;
+  --bg-card-hover: #141412;
+  --glass: rgba(225, 224, 204, 0.04);
+  --glass-strong: rgba(225, 224, 204, 0.08);
+
+  /* Text */
+  --text: #e1e0cc;
+  --text-secondary: rgba(225, 224, 204, 0.78);
+  --text-muted: rgba(225, 224, 204, 0.68);
+  --text-subtle: rgba(225, 224, 204, 0.56);
+
+  /* Primary — warm bone */
+  --primary: #e1e0cc;
+  --primary-foreground: #000000;
+
+  /* Accent — the same bone, slightly lifted on hover */
+  --accent: #e1e0cc;
+  --accent-bright: #f5f4e3;
+  --accent-ink: #000000;
+  --accent-secondary: #b7b6a2;
+
+  /* Gradients */
+  --gradient-text: linear-gradient(110deg, #f5f4e3 0%, #e1e0cc 55%, #9c9b87 100%);
+  --gradient-surface: radial-gradient(
+    120% 80% at 50% 0%,
+    rgba(225, 224, 204, 0.08) 0%,
+    rgba(5, 5, 5, 0) 70%
+  );
+  --gradient-cta: linear-gradient(180deg, #efeedb 0%, #d9d8c4 100%);
+
+  /* Aliases kept so older class names keep resolving */
+  --accent-2: #e1e0cc;
+
+  /* Semantic */
+  --success: #a8bfa6;
+  --danger: #d99e93;
+
+  /* Borders and hairlines */
+  --border: rgba(225, 224, 204, 0.14);
+  --border-strong: rgba(225, 224, 204, 0.28);
+  --border-accent: rgba(225, 224, 204, 0.38);
+  --hairline: rgba(225, 224, 204, 0.055);
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 20px;
+
+  /* Shadows */
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.65);
+  --shadow-glow: 0 0 32px -8px rgba(225, 224, 204, 0.18);
+
+  /* Blur */
+  --blur-glass: 16px;
+  --blur-heavy: 24px;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Layout */
+  --container: 1280px;
+  --container-narrow: 960px;
+
+  /* Z-index scale */
+  --z-overlay: 500;
+  --z-chat: 900;
+
+  /* Art palette — product illustration only */
+  --art-ink: #050505;
+  --art-surface-2: #161614;
+  --art-line: rgba(225, 224, 204, 0.14);
+  --art-line-strong: rgba(225, 224, 204, 0.3);
+  --art-fill: #e1e0cc;
+  --art-fill-soft: rgba(225, 224, 204, 0.6);
+  --art-fill-faint: rgba(225, 224, 204, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--bg);
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+/* One voice: every heading is the neo-grotesque, tight. No serif anywhere. */
+h1,
+h2,
+h3 {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--primary);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 2px;
+}
+
+/* Anchored sections clear the hero pill */
+#products,
+#how,
+#faq,
+#spotlight {
+  scroll-margin-top: 24px;
+}
+
+/* Thin scrollbars that do not fight the obsidian */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(225, 224, 204, 0.16) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(225, 224, 204, 0.14);
+  border: 3px solid var(--bg);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(225, 224, 204, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Film grain used by the Prisma hero. */
+.noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* ── Components layer ───────────────────────────────────────────────────── */
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .container-x {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  .measure {
+    max-width: 60ch;
+  }
+
+  /* One frosted surface: callers add radius and padding. */
+  .glass {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(var(--blur-glass));
+    -webkit-backdrop-filter: blur(var(--blur-glass));
+  }
+
+  .glass-strong {
+    background: var(--glass-strong);
+    border: 1px solid var(--border-strong);
+    backdrop-filter: blur(var(--blur-heavy));
+    -webkit-backdrop-filter: blur(var(--blur-heavy));
+  }
+
+  .text-gradient {
+    background-image: var(--gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .gradient-cta {
+    background-image: var(--gradient-cta);
+    color: var(--accent-ink);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), var(--shadow-glow);
+  }
+
+  .surface-fade {
+    background-image: var(--gradient-surface);
+    background-repeat: no-repeat;
+  }
+
+  /* Faint 26px drafting grid behind specimen art. */
+  .grid-lines {
+    background-image: linear-gradient(var(--hairline) 1px, transparent 1px),
+      linear-gradient(90deg, var(--hairline) 1px, transparent 1px);
+    background-size: 26px 26px;
+  }
+
+  /* Registration tick used on the four corners of a plate. */
+  .tick {
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    pointer-events: none;
+  }
+
+  .tick::before,
+  .tick::after {
+    content: '';
+    position: absolute;
+    background: var(--border-strong);
+  }
+
+  .tick::before {
+    left: 5px;
+    top: 0;
+    width: 1px;
+    height: 11px;
+  }
+
+  .tick::after {
+    top: 5px;
+    left: 0;
+    height: 1px;
+    width: 11px;
+  }
+
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    background: rgba(225, 224, 204, 0.05);
+  }
+
+  .skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(225, 224, 204, 0.07), transparent);
+    animation: shimmer 1.6s var(--ease-in-out) infinite;
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* ── DigitalProductHero ────────────────────────────────────────────────
+   Edition-washed product stage: stacked radial washes per edition, giant
+   tinted edition word, floating 3D ebook with floor reflection, sheen,
+   loupe, and the 3-column reference layout (info · stage · buy). */
+
+.dph-root {
+  --mx: 0%;
+  --my: 0%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100svh;
+  container-type: inline-size;
+  overflow: hidden;
+  isolation: isolate;
+  background: #07080a;
+  color: var(--text);
+}
+
+/* Stacked edition washes that crossfade */
+.dph-bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.dph-bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      52% 65% at calc(50% + var(--mx, 0%)) calc(54% + var(--my, 0%)),
+      color-mix(in oklab, var(--glow) 55%, transparent) 0%,
+      color-mix(in oklab, var(--tint) 38%, transparent) 42%,
+      transparent 78%
+    ),
+    radial-gradient(
+      80% 85% at 50% 50%,
+      color-mix(in oklab, var(--tint) 28%, #07080a) 0%,
+      color-mix(in oklab, var(--tint) 8%, #050505) 100%
+    );
+}
+.dph-bg[data-on='true'] {
+  opacity: 1;
+}
+
+/* Layout: 21cqw info · stage · 18cqw buy */
+.dph-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 21cqw minmax(0, 1fr) 18cqw;
+  column-gap: 3cqw;
+  align-items: center;
+  width: 100%;
+  min-height: 100svh;
+  padding: 3cqw 6cqw;
+}
+
+/* ── Left column ─────────────────────────────────────────────────────── */
+.dph-info {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+.dph-eyebrow {
+  font-family: var(--font-mono);
+  font-size: clamp(8.5px, 0.72cqw, 11px);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(244, 242, 237, 0.6);
+}
+.dph-title {
+  margin-top: 0.9cqw;
+  max-width: 17cqw;
+  font-size: clamp(1.5rem, 2.5cqw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: #f4f2ed;
+  text-wrap: balance;
+}
+.dph-desc {
+  margin-top: 1.1cqw;
+  max-width: 19cqw;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: clamp(11.5px, 0.95cqw, 15px);
+  line-height: 1.52;
+  font-style: italic;
+  color: rgba(244, 242, 237, 0.72);
+}
+
+/* Chapter thumbnails strip */
+.dph-thumbs {
+  margin-top: 2.2cqw;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.7cqw;
+  max-width: 21cqw;
+}
+.dph-thumb {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: clamp(50px, 4.4cqw, 78px);
+  aspect-ratio: 3 / 4;
+  padding: 0.5cqw;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(8, 9, 11, 0.5);
+  color: #f4f2ed;
+  text-align: left;
+  transition:
+    border-color 220ms ease,
+    background-color 220ms ease,
+    transform 220ms ease;
+}
+.dph-thumb:hover {
+  border-color: rgba(255, 255, 255, 0.42);
+  background: rgba(255, 255, 255, 0.07);
+  transform: translateY(-2px);
+}
+.dph-thumb:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px #07080a,
+    0 0 0 3px #f4f2ed;
+}
+.dph-thumb-num {
+  font-family: var(--font-mono);
+  font-size: clamp(6.5px, 0.56cqw, 8.5px);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(244, 242, 237, 0.58);
+}
+.dph-thumb-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: clamp(9px, 0.68cqw, 10.5px);
+  line-height: 1.22;
+  letter-spacing: -0.005em;
+  color: rgba(244, 242, 237, 0.86);
+}
+.dph-thumb-count {
+  font-size: clamp(14px, 1.4cqw, 20px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #f4f2ed;
+}
+
+/* ── Center stage ────────────────────────────────────────────────────── */
+.dph-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: min(70svh, 56cqw);
+  min-width: 0;
+  touch-action: pan-y;
+}
+
+.dph-word {
+  position: absolute;
+  left: 50%;
+  top: 1.5%;
+  translate: -50% 0;
+  z-index: 0;
+  max-width: 100%;
+  font-size: clamp(4.5rem, 11cqw, 10rem);
+  line-height: 0.9;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: color-mix(in oklab, var(--glow) 55%, transparent);
+  opacity: var(--word-opacity, 0.42);
+  pointer-events: none;
+  user-select: none;
+}
+.dph-word[data-long='true'] {
+  font-size: clamp(3rem, 7.4cqw, 7rem);
+}
+.dph-word-inner {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* Book area + reflection reserve. Height-capped by svh so the stage stays
+   inside one viewport on short/wide screens; the width follows the 3:4.15
+   book ratio. */
+.dph-book-area {
+  position: relative;
+  z-index: 2;
+  width: 68%;
+  width: min(68%, 40svh);
+  margin-top: 3.5cqw;
+  margin-bottom: 10cqw;
+}
+.dph-book-stack {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4.15;
+  perspective: 1500px;
+}
+.dph-swap,
+.dph-tilt,
+.dph-float {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.dph-swap {
+  will-change: transform, opacity;
+}
+.dph-tilt {
+  transform: rotateY(-22deg) rotateX(4deg);
+  will-change: transform;
+}
+.dph-float {
+  will-change: transform;
+}
+
+/* Hardcover: page block, cover, spine, sheen */
+.dph-book {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.dph-book-pages {
+  position: absolute;
+  inset: 5px -9px -10px 6px;
+  border-radius: 3px 8px 8px 3px;
+  transform: translateZ(-16px);
+  background: repeating-linear-gradient(to right, #cfcabb 0 1px, #f1eee4 1px 2.4px);
+  box-shadow: 0 24px 36px -20px rgba(0, 0, 0, 0.9);
+}
+.dph-book-cover {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 3px 8px 8px 3px;
+  transform: translateZ(0);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  filter: drop-shadow(0 24px 36px color-mix(in oklab, var(--tint, #000) 55%, transparent));
+}
+.dph-book-face {
+  position: absolute;
+  inset: 0;
+}
+.dph-book-spine {
+  position: absolute;
+  z-index: 6;
+  inset: 0 auto 0 0;
+  width: 7%;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.42),
+    rgba(0, 0, 0, 0.08) 55%,
+    rgba(255, 255, 255, 0.08)
+  );
+  pointer-events: none;
+}
+.dph-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  transform: translateX(-130%);
+  background: linear-gradient(
+    100deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 60%
+  );
+  mix-blend-mode: screen;
+  opacity: 0.9;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Cover typography scaled to the hero book (the .dp-cover-* defaults stay
+   tuned for the small card / checkout MiniBook). */
+.dph-book-face .dp-cover-title {
+  font-size: clamp(20px, 3.1cqw, 46px);
+}
+.dph-book-face .dp-cover-tagline {
+  font-size: clamp(8.5px, 0.92cqw, 13px);
+}
+.dph-book-face .dp-cover-top,
+.dph-book-face .dp-cover-bottom {
+  font-size: clamp(6.5px, 0.6cqw, 9.5px);
+}
+.dph-book-face .dp-cover-star {
+  font-size: clamp(12px, 1.2cqw, 18px);
+}
+
+/* Colored floor reflection (flipped copy, mask fades with distance) */
+.dph-reflection {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 100%;
+  z-index: -2;
+  opacity: 0.26;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.dph-reflection-flip {
+  position: absolute;
+  inset: 0;
+  transform: scaleY(-0.92);
+  transform-origin: 50% 50%;
+  filter: blur(1px) saturate(1.35);
+  /* Fades out fast: only the near half of the mirror survives, the rest
+     dissolves into the floor wash. */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.5) 22%,
+    rgba(0, 0, 0, 0.16) 42%,
+    transparent 62%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.5) 22%,
+    rgba(0, 0, 0, 0.16) 42%,
+    transparent 62%
+  );
+}
+
+/* Ambient floor shadow */
+.dph-floor-shadow {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 94%;
+  height: 9%;
+  z-index: -3;
+  border-radius: 50%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(0, 0, 0, 0.7), transparent 74%);
+  filter: blur(10px);
+  opacity: 0.8;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Hold-to-inspect loupe */
+.dph-loupe {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 30;
+  width: 168px;
+  height: 168px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #07080a;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+  will-change: left, top, opacity;
+  box-shadow:
+    0 30px 60px -18px rgba(0, 0, 0, 0.85),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+.dph-loupe-inner {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+  pointer-events: none;
+}
+.dph-loupe-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.45),
+    inset 0 0 24px rgba(0, 0, 0, 0.55);
+}
+
+.dph-hint {
+  position: absolute;
+  left: 0;
+  bottom: 0.4cqw;
+  z-index: 3;
+  font-family: var(--font-mono);
+  font-size: clamp(8px, 0.68cqw, 10.5px);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(244, 242, 237, 0.52);
+  opacity: 1;
+  transition: opacity 480ms ease;
+  pointer-events: none;
+}
+.dph-hint.is-hidden {
+  opacity: 0;
+}
+
+/* ── Right column ────────────────────────────────────────────────────── */
+.dph-buy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95cqw;
+  min-width: 0;
+  color: #f4f2ed;
+}
+.dph-label {
+  font-family: var(--font-mono);
+  font-size: clamp(7.5px, 0.6cqw, 10px);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(244, 242, 237, 0.52);
+}
+.dph-tiers {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5cqw;
+}
+.dph-tier {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6cqw;
+  padding: 0.6cqw 0.85cqw;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: transparent;
+  color: #f4f2ed;
+  font-size: clamp(10.5px, 0.9cqw, 14px);
+  text-align: left;
+  transition:
+    background-color 220ms ease,
+    color 220ms ease,
+    border-color 220ms ease;
+}
+.dph-tier:hover:not(:disabled) {
+  border-color: rgba(244, 242, 237, 0.62);
+}
+.dph-tier.is-active,
+.dph-tier.is-active:hover:not(:disabled) {
+  background: #f4f2ed;
+  border-color: #f4f2ed;
+  color: #07080a;
+  font-weight: 600;
+}
+.dph-tier:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+.dph-tier:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px #07080a,
+    0 0 0 3px #f4f2ed;
+}
+.dph-tier-price {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.82;
+}
+.dph-tier.is-active .dph-tier-price {
+  opacity: 1;
+}
+
+.dph-delivery {
+  display: flex;
+  align-items: center;
+  gap: 0.5cqw;
+  font-size: clamp(9.5px, 0.78cqw, 12.5px);
+  line-height: 1.35;
+  color: rgba(244, 242, 237, 0.74);
+}
+.dph-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18);
+}
+
+.dph-reviews {
+  display: flex;
+  align-items: center;
+  gap: 0.5cqw;
+  font-size: clamp(10.5px, 0.86cqw, 13.5px);
+  color: rgba(244, 242, 237, 0.8);
+}
+.dph-reviews-count {
+  font-variant-numeric: tabular-nums;
+}
+
+.dph-price-row,
+.dph-edition-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6cqw;
+  padding-top: 0.75cqw;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+.dph-price {
+  font-size: clamp(18px, 1.8cqw, 30px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: #f4f2ed;
+}
+
+.dph-swatches {
+  display: flex;
+  align-items: center;
+  gap: 0.55cqw;
+}
+.dph-swatch {
+  --sw: #888888;
+  position: relative;
+  flex: none;
+  width: clamp(18px, 1.5cqw, 26px);
+  height: clamp(18px, 1.5cqw, 26px);
+  border-radius: 9999px;
+  background: var(--sw);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+  transition:
+    box-shadow 240ms ease,
+    transform 240ms ease;
+}
+.dph-swatch:hover {
+  transform: scale(1.08);
+}
+.dph-swatch.is-active {
+  box-shadow:
+    inset 0 0 0 3px var(--sw),
+    inset 0 0 0 5.5px #07080a,
+    inset 0 0 0 40px var(--sw);
+}
+.dph-swatch:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px #07080a,
+    0 0 0 3px #f4f2ed;
+}
+
+.dph-cta-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0.6cqw;
+  margin-top: 0.35cqw;
+}
+.dph-cta {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5cqw;
+  height: 3.8cqw;
+  min-height: 44px;
+  min-width: 13cqw;
+  padding: 0 1cqw;
+  border-radius: 10px;
+  background: #f4f2ed;
+  color: #07080a;
+  font-size: clamp(10.5px, 0.9cqw, 13.5px);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    background-color 200ms ease,
+    transform 200ms ease;
+}
+.dph-cta:hover:not(:disabled) {
+  background: #ffffff;
+}
+.dph-cta:active:not(:disabled) {
+  transform: scale(0.985);
+}
+.dph-cta:disabled {
+  opacity: 0.78;
+  cursor: progress;
+}
+.dph-cta:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px #07080a,
+    0 0 0 3px #f4f2ed;
+}
+.dph-heart {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: max(3.8cqw, 44px);
+  height: auto;
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  color: #f4f2ed;
+  transition:
+    border-color 200ms ease,
+    background-color 200ms ease;
+}
+.dph-heart:hover {
+  border-color: rgba(244, 242, 237, 0.62);
+  background: rgba(255, 255, 255, 0.06);
+}
+.dph-heart:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px #07080a,
+    0 0 0 3px #f4f2ed;
+}
+
+/* ── Small card / MiniBook cover styles (kept: used off the hero) ───── */
+.dp-book-pageblock {
+  position: absolute;
+  inset: 6px -11px -7px 7px;
+  border-radius: 3px 7px 7px 3px;
+  transform: translateZ(-15px);
+  background: repeating-linear-gradient(to right, #d9d5c8 0 1px, #f1eee4 1px 2.4px);
+  box-shadow: 0 30px 60px -26px rgba(0, 0, 0, 0.9);
+}
+.dp-book-cover {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 3px 7px 7px 3px;
+  transform: translateZ(0);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 34px 60px -24px rgba(0, 0, 0, 0.85);
+}
+.dp-book-cover::before {
+  content: '';
+  position: absolute;
+  z-index: 3;
+  inset: 0 auto 0 0;
+  width: 7%;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.4),
+    rgba(0, 0, 0, 0.08) 55%,
+    rgba(255, 255, 255, 0.08)
+  );
+  pointer-events: none;
+}
+.dp-cover-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.dp-cover-art {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12% 10% 9% 13%;
+}
+.dp-cover-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.32;
+  pointer-events: none;
+}
+.dp-cover-top {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 7px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0.62;
+}
+.dp-cover-mid {
+  position: relative;
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55em;
+}
+.dp-cover-title {
+  font-size: clamp(19px, 2.15vw, 31px);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+.dp-cover-tagline {
+  max-width: 23ch;
+  font-size: clamp(8px, 0.85vw, 11px);
+  line-height: 1.35;
+  letter-spacing: 0.005em;
+  opacity: 0.56;
+}
+.dp-cover-bottom {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 7px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+.dp-cover-star {
+  font-size: 15px;
+  line-height: 0.4;
+}
+
+/* Heart burst dots */
+.dp-heart-dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border-radius: 9999px;
+  background: #f4f2ed;
+  pointer-events: none;
+}
+
+/* Chapter modal */
+.dp-modal-overlay {
+  animation: dp-fade-in 220ms ease both;
+}
+.dp-modal {
+  animation: dp-modal-in 340ms var(--ease-out-expo) both;
+}
+.dp-chapter {
+  transition:
+    border-color 200ms ease,
+    background-color 200ms ease;
+}
+.dp-chapter-focus {
+  border-color: var(--border-accent);
+  background: var(--bg-card-hover);
+}
+
+/* Toast */
+.dp-toast {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  max-width: calc(100vw - 32px);
+  padding: 9px 16px;
+  border-radius: 9999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(10, 10, 9, 0.92);
+  font-size: 12.5px;
+  line-height: 1.25;
+  white-space: nowrap;
+  color: var(--text);
+  box-shadow: 0 18px 50px -12px rgba(0, 0, 0, 0.9);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transform: translate(-50%, 0);
+  animation: dp-toast-in 300ms var(--ease-out-expo) both;
+}
+
+@keyframes dp-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes dp-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes dp-toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* ── Responsive: below 760px of container width ──────────────────────── */
+@container (max-width: 760px) {
+  .dph-body {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.75rem;
+    padding: 1.25rem 1.25rem 2.5rem;
+    align-items: start;
+  }
+  .dph-stage {
+    order: -1;
+    min-height: 62cqw;
+  }
+  .dph-word {
+    font-size: 20cqw;
+    top: 2%;
+  }
+  .dph-word[data-long='true'] {
+    font-size: 14cqw;
+  }
+  .dph-book-area {
+    width: 78%;
+    width: min(78%, 40svh);
+    margin-top: 20cqw;
+    margin-bottom: 16cqw;
+  }
+  .dph-hint {
+    position: static;
+    margin-top: 0.5rem;
+  }
+  .dph-title {
+    max-width: none;
+    font-size: clamp(1.5rem, 6.4cqw, 2.25rem);
+  }
+  .dph-desc {
+    max-width: 46ch;
+    max-width: none;
+    font-size: 14px;
+    -webkit-line-clamp: 4;
+  }
+  .dph-thumbs {
+    max-width: none;
+    gap: 8px;
+    margin-top: 1rem;
+  }
+  .dph-thumb {
+    width: 64px;
+    padding: 6px;
+  }
+  .dph-tiers {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .dph-tier {
+    flex: 1 1 auto;
+    min-width: 120px;
+    padding: 10px 14px;
+    font-size: 12.5px;
+  }
+  .dph-buy {
+    gap: 12px;
+  }
+  .dph-price-row,
+  .dph-edition-row {
+    padding-top: 10px;
+  }
+  .dph-cta {
+    flex: 1;
+    height: 48px;
+    min-height: 48px;
+    min-width: 0;
+  }
+  .dph-heart {
+    width: 48px;
+    height: 48px;
+  }
+  .dph-label {
+    font-size: 9.5px;
+  }
+  .dph-delivery,
+  .dph-reviews {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dp-modal-overlay,
+  .dp-modal,
+  .dp-toast {
+    animation: none;
+  }
+  .dp-chapter,
+  .dph-bg,
+  .dph-thumb,
+  .dph-tier,
+  .dph-cta,
+  .dph-heart,
+  .dph-swatch,
+  .dph-hint,
+  .dph-loupe {
+    transition: none;
+  }
+  .dph-sheen {
+    display: none;
+  }
+  .dph-tilt {
+    transform: none;
+  }
+}
+
+/* Success check: circle and tick draw in, then hold. */
+.dp-check {
+  display: inline-flex;
+  color: var(--primary);
+}
+.dp-check-circle {
+  stroke-dasharray: 184;
+  stroke-dashoffset: 184;
+  animation: dp-draw-circle 700ms cubic-bezier(0.65, 0, 0.35, 1) 80ms forwards;
+}
+.dp-check-path {
+  stroke-dasharray: 46;
+  stroke-dashoffset: 46;
+  animation: dp-draw-tick 420ms cubic-bezier(0.65, 0, 0.35, 1) 620ms forwards;
+}
+@keyframes dp-draw-circle {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes dp-draw-tick {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dp-check-circle,
+  .dp-check-path {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+}
+
+/* Route change: the incoming page fades up. CSS only, so a navigation that
+   interrupts another can never leave the tree stuck at opacity 0. */
+.page-enter {
+  animation: page-enter 420ms var(--ease-out-expo) both;
+}
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-enter {
+    animation: none;
+  }
+}
+
+/* Screen-reader only, for non-utility contexts */
+.sr-only-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+
+/* ── Click-to-burn checkout transition ────────────────────────────────
+   BurnConfirm wraps the stage; its "before" layer is neutralised to
+   display:contents so the .dph-root stage stays the layout box, while the
+   WebGL canvas + after panel cover the whole stage from inside. */
+.dph-root > .dph-burn {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  width: 100%;
+}
+.dph-burn .ls-bc-before {
+  display: contents !important;
+}
+.dph-burn .ls-bc-canvas {
+  z-index: 55 !important;
+  pointer-events: none !important;
+}
+.dph-burn .ls-bc-after {
+  z-index: 60 !important;
+  border-radius: 0;
+}
+.dph-burn-after {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background:
+    radial-gradient(60% 45% at 50% 50%, rgba(255, 158, 61, 0.07), transparent 70%),
+    #050505;
+  color: #e1e0cc;
+}
+.dph-burn-spinner {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  border: 2px solid rgba(225, 224, 204, 0.3);
+  border-top-color: #e1e0cc;
+  animation: dph-burn-spin 0.8s linear infinite;
+}
+.dph-burn-after-text {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(225, 224, 204, 0.7);
+}
+@keyframes dph-burn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Checkout incoming ember reveal ───────────────────────────────────
+   A fixed dark sheet whose centre opens into a transparent hole while a hot
+   ember ring rides the hole's edge and a few sparks drift up; it unmounts
+   once the hole swallows the screen, so the burn never hard-cuts to black. */
+@property --cer-r {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+.cer-root {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  pointer-events: none;
+}
+.cer-sheet {
+  position: absolute;
+  inset: 0;
+  background: #050505;
+  -webkit-mask-image: radial-gradient(
+    circle at 50% 46%,
+    transparent 0%,
+    transparent calc(var(--cer-r) * 1% - 1%),
+    #000 calc(var(--cer-r) * 1% + 9%)
+  );
+  mask-image: radial-gradient(
+    circle at 50% 46%,
+    transparent 0%,
+    transparent calc(var(--cer-r) * 1% - 1%),
+    #000 calc(var(--cer-r) * 1% + 9%)
+  );
+  animation: cer-open 560ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+.cer-rim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 46%,
+    transparent calc(var(--cer-r) * 1% - 2.5%),
+    rgba(224, 79, 36, 0.5) calc(var(--cer-r) * 1% - 0.8%),
+    rgba(255, 158, 61, 0.55) calc(var(--cer-r) * 1%),
+    rgba(255, 247, 237, 0.25) calc(var(--cer-r) * 1% + 0.8%),
+    transparent calc(var(--cer-r) * 1% + 4%)
+  );
+  mix-blend-mode: screen;
+  animation: cer-open 560ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+.cer-spark {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 3px;
+  height: 3px;
+  margin: -1.5px 0 0 -1.5px;
+  border-radius: 9999px;
+  background: #ffb15c;
+  box-shadow: 0 0 8px 2px rgba(255, 158, 61, 0.55);
+  opacity: 0;
+  animation: cer-spark 640ms ease-out both;
+  animation-delay: var(--cer-d, 0ms);
+}
+.cer-fade {
+  background: #050505;
+  animation: cer-veil 200ms ease-out both;
+}
+@keyframes cer-open {
+  0% {
+    --cer-r: 0;
+    opacity: 1;
+  }
+  78% {
+    opacity: 1;
+  }
+  100% {
+    --cer-r: 130;
+    opacity: 0;
+  }
+}
+@keyframes cer-spark {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(1);
+  }
+  18% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--cer-x, 0px), var(--cer-y, -72px)) scale(0.35);
+  }
+}
+@keyframes cer-veil {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cer-sheet,
+  .cer-rim,
+  .cer-spark {
+    display: none;
+  }
+  .dph-burn-spinner {
+    animation: none;
+  }
+}
+
+
+/* Checkout top wash: radial in the ordered edition's glow (falls back to the
+   Cobalt blue) with a matching faint tint well underneath. */
+.checkout-glow {
+  background:
+    radial-gradient(
+      60% 35% at 50% 0%,
+      color-mix(in oklab, var(--edition-glow, #4f8bff) 22%, transparent),
+      transparent 70%
+    );
+}
+
+/* Overlay burn (card / sticky buy): fixed layer above the page, the after
+   panel takes pointer events once the sheet is up so the page can't be
+   clicked mid-burn. */
+.dph-burn-overlay .ls-bc-after {
+  pointer-events: auto !important;
+}
