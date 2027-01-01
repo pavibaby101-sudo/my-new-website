@@ -1,10 +1,10 @@
 # dependencies
-/node_modules
-/.pnp
+node_modules/
+.pnp
 .pnp.js
 
 # next
-/.next/
+.next/
 /out/
 next-env.d.ts
 
