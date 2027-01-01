@@ -154,7 +154,7 @@ export function SpotlightStage({ products }: { products: Product[] }) {
                     View details
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
-                  <BuyButton productId={active.id} productName={active.name} priceInr={active.priceInr} />
+                  <BuyButton slug={active.slug} productName={active.name} priceInr={active.priceInr} />
                 </div>
               </div>
             </div>

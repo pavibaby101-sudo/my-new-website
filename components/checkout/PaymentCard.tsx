@@ -2,9 +2,17 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { ArrowRight, Lock, ShieldCheck } from 'lucide-react';
+import {
+  ArrowRight,
+  CreditCard,
+  Landmark,
+  Lock,
+  ShieldCheck,
+  Smartphone,
+  Terminal,
+  Wallet,
+} from 'lucide-react';
 
-import { Spinner } from '@/components/ui/Spinner';
 import { cn } from '@/lib/cn';
 import { formatPaise } from '@/lib/format';
 import {
@@ -27,9 +35,12 @@ export interface PaymentSummary {
 
 type Phase = 'idle' | 'opening' | 'verifying' | 'error';
 
-const INPUT =
-  'h-12 w-full rounded-xl border border-[var(--border)] bg-[rgba(225,224,204,0.025)] px-4 text-[14px] text-[var(--text)] placeholder:text-[var(--text-subtle)] outline-none transition-colors duration-200 focus:border-[var(--border-accent)] focus:bg-[rgba(225,224,204,0.045)]';
-const LABEL = 'block font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--text-muted)]';
+const METHODS: Array<{ label: string; Icon: typeof Smartphone }> = [
+  { label: 'UPI', Icon: Smartphone },
+  { label: 'Cards', Icon: CreditCard },
+  { label: 'Netbanking', Icon: Landmark },
+  { label: 'Wallets', Icon: Wallet },
+];
 
 function validEmail(value: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
@@ -151,28 +162,33 @@ export function PaymentCard({ summary }: { summary: PaymentSummary }) {
   const busy = phase === 'opening' || phase === 'verifying';
 
   return (
-    <form
-      onSubmit={onSubmit}
-      noValidate
-      className="rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] p-6 shadow-[0_40px_120px_-50px_rgba(0,0,0,0.9)] md:p-7"
-    >
+    <form onSubmit={onSubmit} noValidate className="liquid-glass co-pay">
+      <span className="co-pay-glow" aria-hidden="true" />
+
       <div className="flex items-center justify-between gap-3">
-        <h2 className="text-[19px] font-medium tracking-[-0.02em] text-[var(--text)]">
-          Pay with Razorpay
-        </h2>
-        <span className="inline-flex items-center gap-1.5 font-mono text-[9.5px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
+        <h2 className="co-pay-title">Pay with Razorpay</h2>
+        <span className="co-secure-pill">
           <Lock className="h-3 w-3" aria-hidden="true" />
           Secure
         </span>
       </div>
-      <p className="mt-1.5 text-[12.5px] leading-relaxed text-[var(--text-muted)]">
+      <p className="co-pay-sub">
         UPI, cards, netbanking and wallets. Your details go straight to Razorpay — this site
         never sees your card number.
       </p>
 
+      <ul className="co-methods" aria-label="Supported payment methods">
+        {METHODS.map(({ label, Icon }) => (
+          <li key={label} className="co-chip">
+            <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+            {label}
+          </li>
+        ))}
+      </ul>
+
       <div className="mt-6 grid gap-4">
         <div>
-          <label htmlFor="ck-name" className={LABEL}>
+          <label htmlFor="ck-name" className="co-label">
             Full name
           </label>
           <input
@@ -187,7 +203,7 @@ export function PaymentCard({ summary }: { summary: PaymentSummary }) {
             }}
             placeholder="As it should appear on the receipt"
             aria-invalid={!!errors.name}
-            className={cn(INPUT, 'mt-2', errors.name && 'border-[#c9866f]')}
+            className="co-field mt-2"
             disabled={busy}
           />
           {errors.name ? (
@@ -196,7 +212,7 @@ export function PaymentCard({ summary }: { summary: PaymentSummary }) {
         </div>
 
         <div>
-          <label htmlFor="ck-email" className={LABEL}>
+          <label htmlFor="ck-email" className="co-label">
             Email address
           </label>
           <input
@@ -212,7 +228,7 @@ export function PaymentCard({ summary }: { summary: PaymentSummary }) {
             }}
             placeholder="you@example.com"
             aria-invalid={!!errors.email}
-            className={cn(INPUT, 'mt-2', errors.email && 'border-[#c9866f]')}
+            className="co-field mt-2"
             disabled={busy}
           />
           {errors.email ? (
@@ -224,7 +240,7 @@ export function PaymentCard({ summary }: { summary: PaymentSummary }) {
         </div>
 
         <div>
-          <label htmlFor="ck-phone" className={LABEL}>
+          <label htmlFor="ck-phone" className="co-label">
             Phone number <span className="text-[var(--text-subtle)]">(optional)</span>
           </label>
           <input
@@ -236,42 +252,41 @@ export function PaymentCard({ summary }: { summary: PaymentSummary }) {
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="+91"
-            className={cn(INPUT, 'mt-2')}
+            className="co-field mt-2"
             disabled={busy}
           />
         </div>
       </div>
 
       {devMode ? (
-        <div className="mt-5 rounded-xl border border-[var(--border)] bg-[rgba(225,224,204,0.03)] p-3.5 text-[12px] leading-relaxed text-[var(--text-secondary)]">
-          <strong className="font-medium text-[var(--text)]">Developer mode.</strong> Razorpay
-          keys are not set in this environment, so no real payment is taken. The button below
-          completes a simulated payment and continues to the success page.
+        <div className="co-devnote mt-5">
+          <span className="co-devnote-dot" aria-hidden="true" />
+          <Terminal className="co-devnote-icon h-4 w-4" aria-hidden="true" />
+          <p>
+            <strong className="font-medium text-[#f5f2ea]">Developer mode</strong> — Razorpay keys
+            are not configured. Clicking pay completes a simulated checkout and continues to the
+            success page.
+          </p>
         </div>
       ) : null}
 
-      <button
-        type="submit"
-        disabled={busy}
-        aria-busy={busy}
-        className="group mt-6 inline-flex h-[54px] w-full items-center justify-center gap-2.5 rounded-full bg-[var(--primary)] px-6 text-[13px] font-semibold uppercase tracking-[0.08em] text-[var(--primary-foreground)] transition-[background-color,transform] duration-200 hover:bg-[var(--accent-bright)] active:scale-[0.993] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-bright)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] disabled:cursor-progress disabled:opacity-90"
-      >
-        {busy ? <Spinner className="h-4 w-4" /> : null}
-        {phase === 'verifying' ? (
-          'Verifying payment…'
-        ) : phase === 'opening' ? (
-          'Opening Razorpay…'
-        ) : devMode ? (
-          <>
-            Pay {formatPaise(summary.amountPaise)} · complete simulated payment
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-          </>
-        ) : (
-          <>
-            Pay {formatPaise(summary.amountPaise)} securely with Razorpay
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-          </>
-        )}
+      <button type="submit" disabled={busy} aria-busy={busy} className="co-pay-btn mt-6">
+        <span className="co-pay-label">
+          {busy
+            ? phase === 'verifying'
+              ? 'Processing payment…'
+              : 'Opening Razorpay…'
+            : devMode
+              ? `Pay ${formatPaise(summary.amountPaise)} · complete simulated payment`
+              : `Pay ${formatPaise(summary.amountPaise)} securely with Razorpay`}
+        </span>
+        <span className="co-pay-orb" aria-hidden="true">
+          {busy ? (
+            <span className="co-pay-spinner" />
+          ) : (
+            <ArrowRight className="h-4 w-4" strokeWidth={2.4} />
+          )}
+        </span>
       </button>
 
       <div aria-live="polite" className="min-h-[20px]">
@@ -287,17 +302,9 @@ export function PaymentCard({ summary }: { summary: PaymentSummary }) {
         ) : null}
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 border-t border-[var(--border)] pt-4 font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
-        {['UPI', 'Cards', 'Netbanking', 'Wallets'].map((m) => (
-          <span key={m} className="inline-flex items-center gap-1.5">
-            <span className="block h-1 w-1 rounded-full bg-[var(--text-subtle)]" aria-hidden="true" />
-            {m}
-          </span>
-        ))}
-      </div>
-      <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-[10.5px] text-[var(--text-subtle)]">
-        <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-        Secured by Razorpay · 256-bit SSL · We never store your card details
+      <p className="co-trust">
+        <ShieldCheck className="inline h-3.5 w-3.5 -translate-y-px" aria-hidden="true" /> 256-bit
+        SSL · Instant download after payment · GST invoice by email
       </p>
     </form>
   );

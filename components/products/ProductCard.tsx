@@ -112,7 +112,7 @@ export function ProductCard({ product, size = 'small' }: Props) {
           <div className="mt-auto flex items-end justify-between gap-4 pt-6">
             <ProductPrice priceInr={product.priceInr} className="text-[26px]" />
             <BuyButton
-              productId={product.id}
+              slug={product.slug}
               productName={product.name}
               priceInr={product.priceInr}
               className="h-10 px-4 text-[13px]"
@@ -157,7 +157,7 @@ export function ProductCard({ product, size = 'small' }: Props) {
             <div className="flex items-center justify-between gap-4 lg:flex-col lg:items-end lg:gap-3">
               <ProductPrice priceInr={product.priceInr} />
               <BuyButton
-                productId={product.id}
+                slug={product.slug}
                 productName={product.name}
                 priceInr={product.priceInr}
                 className="h-10 px-4 text-[13px]"
@@ -191,7 +191,7 @@ export function ProductCard({ product, size = 'small' }: Props) {
 
         <div className="mt-auto flex items-center justify-between gap-3 pt-5">
           <ProductPrice priceInr={product.priceInr} />
-          <BuyButton productId={product.id} productName={product.name} priceInr={product.priceInr} />
+          <BuyButton slug={product.slug} productName={product.name} priceInr={product.priceInr} />
         </div>
       </div>
     </motion.article>

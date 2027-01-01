@@ -1283,7 +1283,6 @@ li {
   border-width: 0;
 }
 
-
 /* ── Click-to-burn checkout transition ────────────────────────────────
    BurnConfirm wraps the stage; its "before" layer is neutralised to
    display:contents so the .dph-root stage stays the layout box, while the
@@ -1452,7 +1451,6 @@ li {
   }
 }
 
-
 /* Checkout top wash: radial in the ordered edition's glow (falls back to the
    Cobalt blue) with a matching faint tint well underneath. */
 .checkout-glow {
@@ -1462,11 +1460,4 @@ li {
       color-mix(in oklab, var(--edition-glow, #4f8bff) 22%, transparent),
       transparent 70%
     );
-}
-
-/* Overlay burn (card / sticky buy): fixed layer above the page, the after
-   panel takes pointer events once the sheet is up so the page can't be
-   clicked mid-burn. */
-.dph-burn-overlay .ls-bc-after {
-  pointer-events: auto !important;
 }

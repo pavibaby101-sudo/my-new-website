@@ -1,7 +1,6 @@
 'use client';
 
-import { useEffect, useState, type CSSProperties, type ReactNode, type RefObject } from 'react';
-import { createPortal } from 'react-dom';
+import type { CSSProperties, ReactNode, RefObject } from 'react';
 
 import { BurnConfirm } from '@/components/ui/burn-confirm';
 
@@ -26,15 +25,8 @@ export interface BurnCheckoutTransitionProps {
   background?: string;
   /** Background of the burned-away state. Defaults to the checkout base #050505. */
   afterBackground?: string;
-  /** The product page DOM that burns away. Ignored in overlay mode. */
+  /** The product page DOM that burns away. */
   children?: ReactNode;
-  /**
-   * Render as a fixed full-viewport layer instead of wrapping the page:
-   * used by card / sticky Buy buttons that burn the whole screen from the
-   * clicked button. The layer ignores pointer events until the after panel
-   * takes over.
-   */
-  overlay?: boolean;
 }
 
 /**
@@ -50,7 +42,6 @@ export function BurnCheckoutTransition({
   background = '#07080a',
   afterBackground = '#050505',
   children,
-  overlay = false,
 }: BurnCheckoutTransitionProps) {
   const afterPanel = (
     <div className="dph-burn-after">
@@ -58,31 +49,10 @@ export function BurnCheckoutTransition({
       <p className="dph-burn-after-text">Opening secure checkout…</p>
     </div>
   );
-  // Overlay mode portals to <body>: cards sit inside framer-motion transforms,
-  // which would otherwise become the containing block for a fixed layer and
-  // crush it into the card box.
-  const [portalReady, setPortalReady] = useState(false);
-  useEffect(() => {
-    if (overlay) setPortalReady(true);
-  }, [overlay]);
-
-  const rootStyle = overlay
-    ? ({
-        position: 'fixed',
-        inset: 0,
-        width: '100vw',
-        height: '100vh',
-        minHeight: 0,
-        zIndex: 45,
-        pointerEvents: 'none',
-        overflow: 'hidden',
-        background: 'transparent',
-      } as CSSProperties)
-    : ({ position: 'relative', height: 'auto', minHeight: 0, overflow: 'visible', background } as CSSProperties);
-  const burnEl = (
+  return (
     <BurnConfirm
-      className={overlay ? 'dph-burn dph-burn-overlay' : 'dph-burn'}
-      style={rootStyle}
+      className="dph-burn"
+      style={{ position: 'relative', height: 'auto', minHeight: 0, overflow: 'visible', background } as CSSProperties}
       hideButton
       originRef={originRef}
       burned={burned}
@@ -96,12 +66,7 @@ export function BurnCheckoutTransition({
       onProgress={onProgress}
       after={afterPanel}
     >
-      {overlay ? <></> : children}
+      {children}
     </BurnConfirm>
   );
-
-  if (overlay) {
-    return portalReady ? createPortal(burnEl, document.body) : null;
-  }
-  return burnEl;
 }
