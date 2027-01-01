@@ -7,6 +7,7 @@ import { SkipLink } from '@/components/layout/SkipLink';
 import { Footer } from '@/components/layout/Footer';
 import { GrainOverlay } from '@/components/layout/GrainOverlay';
 import { PageTransition } from '@/components/motion/PageTransition';
+import { InkTransitionProvider } from '@/components/motion/InkTransitionProvider';
 import { MotionProvider } from '@/components/motion/MotionProvider';
 import { ChatWidgetLoader } from '@/components/chat/ChatWidgetLoader';
 
@@ -62,9 +63,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <MotionProvider>
           <SkipLink />
 
-          <main id="main" className="relative">
-            <PageTransition>{children}</PageTransition>
-          </main>
+          <InkTransitionProvider>
+            <main id="main" className="relative">
+              <PageTransition>{children}</PageTransition>
+            </main>
+          </InkTransitionProvider>
 
           <Footer />
 

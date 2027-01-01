@@ -2,10 +2,11 @@
 
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import type { ReactNode } from 'react';
+import type { MouseEvent, ReactNode } from 'react';
 import type { Product } from '@/lib/types';
 import { cn } from '@/lib/cn';
 import { cardIn } from '@/components/motion/variants';
+import { useInkTransition } from '@/components/motion/InkTransitionProvider';
 import { Badge } from '@/components/ui/Badge';
 import { BuyButton } from './BuyButton';
 import { ProductCover } from './ProductCover';
@@ -80,6 +81,19 @@ interface Props {
 }
 
 export function ProductCard({ product, size = 'small' }: Props) {
+  const { runInkNavigate } = useInkTransition();
+
+  // Homepage shelf only: Buy now plays the ink transition into the product
+  // landing page. preventDefault stops the Link's own navigation from firing.
+  const handleBuyNow = (e: MouseEvent<HTMLElement>, slug: string) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX || rect.left + rect.width / 2;
+    const y = e.clientY || rect.top + rect.height / 2;
+    runInkNavigate(`/product/${slug}`, { x, y });
+  };
+
   if (size === 'featured') {
     return (
       <motion.article
@@ -116,6 +130,7 @@ export function ProductCard({ product, size = 'small' }: Props) {
               productName={product.name}
               priceInr={product.priceInr}
               className="h-10 px-4 text-[13px]"
+              onClick={(e) => handleBuyNow(e, product.slug)}
             />
           </div>
         </div>
@@ -161,6 +176,7 @@ export function ProductCard({ product, size = 'small' }: Props) {
                 productName={product.name}
                 priceInr={product.priceInr}
                 className="h-10 px-4 text-[13px]"
+                onClick={(e) => handleBuyNow(e, product.slug)}
               />
             </div>
           </div>
@@ -191,7 +207,12 @@ export function ProductCard({ product, size = 'small' }: Props) {
 
         <div className="mt-auto flex items-center justify-between gap-3 pt-5">
           <ProductPrice priceInr={product.priceInr} />
-          <BuyButton slug={product.slug} productName={product.name} priceInr={product.priceInr} />
+          <BuyButton
+            slug={product.slug}
+            productName={product.name}
+            priceInr={product.priceInr}
+            onClick={(e) => handleBuyNow(e, product.slug)}
+          />
         </div>
       </div>
     </motion.article>
